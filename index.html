@@ -357,8 +357,8 @@ footer{position:relative}
         <label class="tick"><input type="checkbox" name="Consent: adult on site" value="Yes" required> I understand an adult must stay on site during the event.*</label>
         <label>Photo permission*<select name="Photo permission" required><option value="">Choose</option><option>Yes, photos with eyes covered may be used on the website and social media</option><option>No, please do not share photos of my child(ren)</option></select></label>
       </fieldset>
-      <p class="note">Your details are sent only to Play Co. and used only to organise your event. Please do not include ID numbers.</p>
-      <button class="btn" type="submit">Send my request</button>
+      <p class="note">Pressing the button opens WhatsApp with your answers ready to send to Play Co. Please check them, then press Send. Your details are used only to organise your event. Please do not include ID numbers.</p>
+      <button class="btn" type="submit">Send on WhatsApp</button>
       <p class="fmsg" id="bookMsg" role="status"></p>
     </form>
     <div class="row" style="margin-top:18px"><a class="btn alt" id="waBtn" href="#" target="_blank" rel="noopener" style="border:2px solid var(--indigo)">Chat on WhatsApp</a></div>
@@ -376,7 +376,7 @@ footer{position:relative}
       <label>Email or phone number*<input type="text" name="Contact" required></label>
       <label>I am a...<select name="Enquiry type"><option>Parent</option><option>Company or workplace</option><option>School or crèche</option><option>Market or mall organiser</option><option>Something else</option></select></label>
       <label>Your message*<textarea name="Message" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Send enquiry</button>
+      <button class="btn" type="submit">Send on WhatsApp</button>
       <p class="fmsg" id="enqMsg" role="status"></p>
     </form>
     <p class="note" id="enqDirect" style="margin-top:12px"></p>
@@ -399,7 +399,7 @@ const CONFIG = {
   tagline: "We bring the play to you",
   area: "Johannesburg",
   whatsapp: "27817727512",            // full number without + or 0, e.g. 27821234567
-  formKey: "YOUR_ACCESS_KEY",         // free key from web3forms.com (see instructions)
+  formKey: "YOUR_ACCESS_KEY",         // optional: a free web3forms.com key also emails you a copy
   email: "",                          // e.g. hello@example.com
   instagram: "",                      // e.g. https://instagram.com/yourpage
   facebook: "",
@@ -511,26 +511,34 @@ document.getElementById("extraChecks").insertAdjacentHTML("beforeend", ["Birthda
 document.getElementById("allergy").addEventListener("change", e => document.getElementById("allergyBox").style.display = e.target.value === "Yes" ? "grid" : "none");
 document.getElementById("skin").addEventListener("change", e => document.getElementById("skinBox").style.display = e.target.value === "Yes" ? "grid" : "none");
 document.getElementById("enqDirect").innerHTML = CONFIG.email ? 'Prefer email? Write to <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>, or message us on <a href="' + waLink("") + '">WhatsApp</a>.' : 'Prefer a chat? Message us on <a href="' + waLink("") + '">WhatsApp</a>.';
-function wire(formId, msgId, okText){
+function wire(formId, msgId, title, okText){
   const f = document.getElementById(formId), m = document.getElementById(msgId);
-  f.addEventListener("submit", async e => {
+  f.addEventListener("submit", e => {
     e.preventDefault(); m.className = "fmsg"; m.textContent = "";
     if (!f.checkValidity()) { f.reportValidity(); return; }
-    if (CONFIG.formKey.indexOf("YOUR_") === 0) { m.className = "fmsg err"; m.textContent = "This form is not connected yet. Please use WhatsApp for now."; return; }
-    const data = new FormData(f);
-    data.set("access_key", CONFIG.formKey); data.set("from_name", CONFIG.name + " website");
-    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; m.textContent = "Sending...";
-    try {
-      const r = await fetch("https://api.web3forms.com/submit", {method:"POST", body:data});
-      const j = await r.json();
-      if (j.success) { m.className = "fmsg ok"; m.textContent = okText; f.reset(); }
-      else { m.className = "fmsg err"; m.textContent = "Something went wrong. Please message us on WhatsApp."; }
-    } catch (err) { m.className = "fmsg err"; m.textContent = "Something went wrong. Please message us on WhatsApp."; }
-    btn.disabled = false;
+    const data = new FormData(f), groups = {}, order = [];
+    data.forEach((v, k) => {
+      if (["subject","botcheck","access_key","from_name"].includes(k) || !String(v).trim()) return;
+      if (k.indexOf("Consent:") === 0) return;
+      if (!(k in groups)) { groups[k] = []; order.push(k); }
+      groups[k].push(String(v).trim());
+    });
+    const lines = [title, ""];
+    order.forEach(k => lines.push(k + ": " + groups[k].join(", ")));
+    if (f.querySelector('[name^="Consent:"]')) lines.push("", "Consent: all four consent boxes ticked");
+    window.open(waLink(lines.join("\n")), "_blank");
+    /* optional email copy, only if you added a Web3Forms key */
+    if (CONFIG.formKey.indexOf("YOUR_") !== 0) {
+      data.set("access_key", CONFIG.formKey); data.set("from_name", CONFIG.name + " website");
+      fetch("https://api.web3forms.com/submit", {method:"POST", body:data}).catch(() => {});
+    }
+    m.className = "fmsg ok"; m.textContent = okText; f.reset();
+    document.getElementById("allergyBox") && (document.getElementById("allergyBox").style.display = "none");
+    document.getElementById("skinBox") && (document.getElementById("skinBox").style.display = "none");
   });
 }
-wire("bookForm","bookMsg","Thank you! We have your request and will confirm your date on WhatsApp.");
-wire("enqForm","enqMsg","Thank you! We will get back to you soon.");
+wire("bookForm","bookMsg","Hi! I would like to reserve a date with "+CONFIG.name.replace(/\.$/,"")+".","WhatsApp is opening with your details. Please press Send there to finish.");
+wire("enqForm","enqMsg","Hi! I have an enquiry for "+CONFIG.name.replace(/\.$/,"")+".","WhatsApp is opening with your message. Please press Send there to finish.");
 </script>
 </body>
 </html>
