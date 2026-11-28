@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies, pop-ups and team | Play Co.</title>
+<meta name="description" content="Creative fun for companies and schools, pop-ups near you, and meet the team.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rbw" viewBox="0 0 200 104"><g fill="none" stroke-width="16"><path d="M12 100A88 88 0 0 1 188 100" stroke="#F29C1F"/><path d="M28 100A72 72 0 0 1 172 100" stroke="#FBE8D8"/><path d="M44 100A56 56 0 0 1 156 100" stroke="#F08A80"/><path d="M60 100A40 40 0 0 1 140 100" stroke="#1B4D94"/><path d="M76 100A24 24 0 0 1 124 100" stroke="#4DA6BE"/></g></symbol></svg>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html"><span class="brand-name"></span></a>
+    <nav>
+      <a href="index.html#kids">Kids</a>
+      <a href="index.html#grownups">Grown-ups</a>
+      <a href="index.html#packages">Packages</a>
+      <a href="index.html#build">Build yours</a>
+      <a href="extras.html">Extras</a>
+      <a href="art.html">Art &amp; gifts</a>
+      <a href="work.html">Our work</a>
+      <a href="events.html" style="background:rgba(255,255,255,.22)">Companies &amp; pop-ups</a>
+      <a href="book.html">Book</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section id="companies">
+  <div class="wrap">
+    <h2>For companies and schools</h2>
+    <p class="lead">Creative fun for your staff, their families and your community.</p>
+    <div class="grid">
+      <div class="card ic"><div class="bub b1">👨‍👩‍👧</div><h3>Kids' activity tables</h3><p>Face painting, crafts and colouring for staff children at your family day.</p><div class="price">Ask for a quote</div></div>
+      <div class="card ic"><div class="bub b2">🌈</div><h3>Holiday programme days</h3><p>A full day of creative stations for the school holidays.</p><div class="price">Ask for a quote</div></div>
+      <div class="card ic"><div class="bub b3">🎨</div><h3>Paint &amp; de-stress team sessions</h3><p>Relaxed painting, crafts and games for your team. Creative fun, not therapy.</p><div class="price">R180 <small>per person, minimum 10</small></div></div>
+    </div>
+    <div class="row" style="margin-top:16px"><a class="btn wa" data-msg="Hi! I would like a quote for my company or school. Date, number of people and what we have in mind: " style="margin-top:8px;padding:9px 18px">Request a quote</a></div>
+  </div>
+</section>
+
+<section id="popups" class="tint">
+  <div class="wrap">
+    <h2>Pop-ups</h2>
+    <p class="lead">Come and play! We show up with fun things to do, and you bring the children. You pay per activity on the day.</p>
+    <div class="grid" id="popupList"></div>
+    <p class="note" style="margin-top:14px">Would you like a pop-up at your market, school, church hall or event?</p>
+    <div class="row" style="margin-top:10px"><a class="btn wa" data-msg="Hi! I would like Play Co. to do a pop-up at our event. Date and place: " style="margin-top:8px;padding:9px 18px">Invite us</a></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Meet the team</h2>
+    <p class="lead">A small team of creators and first-aid-trained childminders. Every booking starts with one of us, and for a bigger party we bring more of the team.</p>
+    <div class="split">
+      <div class="card">
+        <h3>Childminders</h3>
+        <p>A childminder helps keep everyone settled and safe. You bring the party, the cake and the food, and we help serve it and tidy up after the children. You can also hire a freelance childminder for a day or more (see Extras).</p>
+      </div>
+      <div class="card">
+        <h3>Let's collaborate</h3>
+        <p>Market organiser, venue, school or fellow creative? We would love to play together.</p>
+        <a class="btn wa" data-msg="Hi! I would like to collaborate with Play Co. About me: ..." style="margin-top:8px;padding:9px 18px">Say hello</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="sticky-book"><a class="btn" href="book.html">Reserve</a></div>
+<footer>
+  <p><strong class="brand-name"></strong> &middot; Mobile creative fun in <span id="area"></span></p>
+  <p id="contact"></p>
+  <p>&copy; <span id="yr"></span> <span class="brand-name"></span></p>
+</footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+/* Pop-ups */
+$("popupList").innerHTML = (CONFIG.popups && CONFIG.popups.length)
+  ? CONFIG.popups.map(p => '<div class="card ic"><div class="bub b1">🎪</div><h3>' + p.date + '</h3><p><strong>' + p.place + '</strong></p>' + (p.note ? '<p class="note">' + p.note + '</p>' : '') + '</div>').join("")
+  : '<div class="soon" style="grid-column:1/-1">Our first pop-up date is coming soon. Follow us to hear first ✨</div>';
+
+
+</script>
+</body>
+</html>

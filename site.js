@@ -98,3 +98,10 @@ function wire(formId, msgId, title, okText) {
     if ($("skinBox")) $("skinBox").style.display = "none";
   });
 }
+
+/* launch special banner */
+if ($("special") && CONFIG.special) {
+  $("specialText").textContent = CONFIG.special; $("special").style.display = "block";
+  $("specialBtn").dataset.msg = "Hi! I would like to claim the launch special: " + CONFIG.special;
+  $("specialBtn").href = waLink($("specialBtn").dataset.msg); $("specialBtn").target = "_blank"; $("specialBtn").rel = "noopener";
+}

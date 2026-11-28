@@ -6,8 +6,8 @@ const CONFIG = {
   whatsapp: "27817727512",            // full number without + or 0, e.g. 27821234567
   phoneDisplay: "081 772 7512",
   email: "",                          // e.g. hello@example.com
-  instagram: "",                      // your handle (e.g. "playco_za") or the full link
-  facebook: "",                       // page name or full link
+  instagram: "play_creativesco",                      // your handle (e.g. "playco_za") or the full link
+  facebook: "playcocreatives",                       // page name or full link
   tiktok: "",                         // handle or full link
   giftCutoff: "10 December",          // last day to order Christmas gifts
   formKey: "YOUR_ACCESS_KEY",         // optional: a free web3forms.com key also emails you a copy
@@ -25,10 +25,9 @@ const CONFIG = {
      {date: "Sat 6 Dec, 10:00 to 14:00", place: "Friend's yard, Soweto", note: "Face painting R50 a face"} */
   popups: [],
 
-  makers: [                           // add or remove your team and their links
-    {name: "Costumes & tutus (add maker name)", url: ""},
-    {name: "Balloon artist (add name)", url: ""}
-  ]
+  /* LAUNCH SPECIAL: shows as a gold banner on the home page. Change the words or the date, or leave it empty ("") to hide it. */
+  special: "Launch special: book before 31 January and the birthday child gets a free personalised colouring page!",
+
 };
 const STATIONS = [                    // add or rename stations here
   "Face painting","Henna","Glitter tattoos & bedazzle","Beading","Tote bag printing",
