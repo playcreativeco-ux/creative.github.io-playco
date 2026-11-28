@@ -141,3 +141,17 @@ footer{position:relative}
 .cutoff{background:#fff;border:3px dashed var(--gold);border-radius:var(--radius);padding:12px 16px;font-weight:700;color:var(--indigo);margin:0 0 18px}
 .dl{display:flex;flex-wrap:wrap;gap:10px}
 .dl .btn{padding:10px 18px;font-size:.95rem}
+
+/* promise line, extras */
+.promise{background:var(--cream);border-radius:16px;padding:6px 14px;position:relative;max-width:34ch!important;font-size:1.05rem!important;margin:.3em auto .9em!important}
+.hero .promise{font-weight:700}
+.upl label{display:block;font-weight:700;margin:12px 0 4px}
+.upl select,.upl input[type=text],.upl input[type=password]{width:100%;padding:10px;border:2px solid var(--indigo);border-radius:12px;font:inherit}
+.upl .files{margin:10px 0;font-size:.9rem;color:var(--muted)}
+.upl ul{list-style:none;padding:0;margin:10px 0}
+.upl li{padding:6px 0;border-bottom:1px dashed #ccc;font-size:.92rem}
+.upl .ok{color:#0a7a3a;font-weight:700}.upl .bad{color:var(--red);font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mgrid figure{margin:0;background:#fff;border-radius:12px;padding:6px;text-align:center;font-size:.75rem;border:2px solid #eee}
+.mgrid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.mgrid button{margin-top:4px;font:inherit;font-size:.8rem;border:0;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}

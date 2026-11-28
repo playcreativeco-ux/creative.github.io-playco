@@ -1,6 +1,11 @@
 /* Shared code for every page. You should not need to edit this file. */
 const waLink = (txt) => "https://wa.me/" + CONFIG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
 const $ = (id) => document.getElementById(id);
+["instagram","facebook","tiktok"].forEach(k => {
+  let v = (CONFIG[k] || "").trim();
+  if (v && !/^https?:/i.test(v)) { v = v.replace(/^@/, ""); v = {instagram:"https://instagram.com/", facebook:"https://facebook.com/", tiktok:"https://tiktok.com/@"}[k] + v; }
+  CONFIG[k] = v;
+});
 const shortName = CONFIG.name.replace(/\.$/, "");
 
 document.querySelectorAll(".brand-name").forEach(e => e.textContent = CONFIG.name);
@@ -21,8 +26,7 @@ const soc = [];
 if (CONFIG.instagram) soc.push('<a href="' + CONFIG.instagram + '" target="_blank" rel="noopener">Instagram</a>');
 if (CONFIG.facebook) soc.push('<a href="' + CONFIG.facebook + '" target="_blank" rel="noopener">Facebook</a>');
 if (CONFIG.tiktok) soc.push('<a href="' + CONFIG.tiktok + '" target="_blank" rel="noopener">TikTok</a>');
-const socTarget = document.querySelector("[data-socials]");
-if (soc.length && socTarget) socTarget.insertAdjacentHTML("beforeend", '<div class="socials">' + soc.join("") + '</div>');
+if (soc.length) document.querySelectorAll("[data-socials]").forEach(t => t.insertAdjacentHTML("beforeend", '<div class="socials">' + soc.join("") + '</div>'));
 
 /* ----- folders: photos and downloads ----- */
 async function listFolder(folder, manual) {

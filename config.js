@@ -6,9 +6,9 @@ const CONFIG = {
   whatsapp: "27817727512",            // full number without + or 0, e.g. 27821234567
   phoneDisplay: "081 772 7512",
   email: "",                          // e.g. hello@example.com
-  instagram: "",                      // paste the full link to your page
-  facebook: "",
-  tiktok: "",
+  instagram: "",                      // your handle (e.g. "playco_za") or the full link
+  facebook: "",                       // page name or full link
+  tiktok: "",                         // handle or full link
   giftCutoff: "10 December",          // last day to order Christmas gifts
   formKey: "YOUR_ACCESS_KEY",         // optional: a free web3forms.com key also emails you a copy
 
@@ -20,6 +20,10 @@ const CONFIG = {
   gallery: [],
   art: [],
   downloads: [],
+
+  /* POP-UPS: add a line for each pop-up. Delete the lines when they are over. Example:
+     {date: "Sat 6 Dec, 10:00 to 14:00", place: "Friend's yard, Soweto", note: "Face painting R50 a face"} */
+  popups: [],
 
   makers: [                           // add or remove your team and their links
     {name: "Costumes & tutus (add maker name)", url: ""},
