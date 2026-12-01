@@ -13,8 +13,8 @@ const CONFIG = {
   formKey: "YOUR_ACCESS_KEY",         // optional: a free web3forms.com key also emails you a copy
 
   /* PHOTO GALLERIES UPDATE THEMSELVES when you fill in these 2 lines.
-     Then just upload photos into the folders images/gallery and images/art (and PDFs into downloads). */
-  github: { user: "", repo: "", branch: "main" },
+     Then just upload photos into the folders images/gallery and images/art (and PDFs/documents into downloads). */
+  github: { user: "playcreativeco-ux", repo: "creative.github.io-playco", branch: "main" },
 
   /* Only needed if you did NOT fill in the github lines above: list photo paths by hand, e.g. "images/gallery/henna-1.jpg" */
   gallery: [],
@@ -29,8 +29,15 @@ const CONFIG = {
   special: "Launch special: book before 31 January and the birthday child gets a free personalised colouring page!",
 
 };
-const STATIONS = [                    // add or rename stations here
-  "Face painting","Henna","Glitter tattoos & bedazzle","Beading","Tote bag printing",
-  "Painting","Colouring","Portrait sketches","Board games","Outdoor games",
-  "Treasure hunt","Balloon animals","Arts & crafts","Movie time","Dance time"
+const STATIONS = [                    // add or rename stations here (1 hour each, up to 10 kids unless noted)
+  "Face painting",
+  "Henna",
+  "Glitter tattoos & bedazzle",
+  "Beading",
+  "Tote bag printing",
+  "Painting",
+  "Arts & crafts (incl. colouring)",
+  "Fun quick sketches",
+  "Pre-made balloons",
+  "Games & dance (outdoor, board, treasure hunt & dance)"
 ];

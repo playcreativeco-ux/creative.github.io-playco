@@ -29,24 +29,24 @@
 <main id="top">
 <section id="companies">
   <div class="wrap">
-    <h2>For companies and schools</h2>
-    <p class="lead">Creative fun for your staff, their families and your community.</p>
+    <h2>For companies, schools &amp; any space</h2>
+    <p class="lead">Creative fun for your staff, families, community and guests. Parks, churches, restaurants, cafés, schools, halls, offices or backyards &mdash; any space can be turned into a creative space.</p>
     <div class="grid">
-      <div class="card ic"><div class="bub b1">👨‍👩‍👧</div><h3>Kids' activity tables</h3><p>Face painting, crafts and colouring for staff children at your family day.</p><div class="price">Ask for a quote</div></div>
-      <div class="card ic"><div class="bub b2">🌈</div><h3>Holiday programme days</h3><p>A full day of creative stations for the school holidays.</p><div class="price">Ask for a quote</div></div>
+      <div class="card ic"><div class="bub b1">👨‍👩‍👧</div><h3>Kids' activity tables</h3><p>Face painting, crafts, games and colouring for staff children or guests at your family day, church event or restaurant weekend.</p><div class="price">Ask for a quote</div></div>
+      <div class="card ic"><div class="bub b2">🌈</div><h3>Holiday &amp; community days</h3><p>A full day of creative stations for school holidays, parks, church halls and community spaces.</p><div class="price">Ask for a quote</div></div>
       <div class="card ic"><div class="bub b3">🎨</div><h3>Paint &amp; de-stress team sessions</h3><p>Relaxed painting, crafts and games for your team. Creative fun, not therapy.</p><div class="price">R180 <small>per person, minimum 10</small></div></div>
     </div>
-    <div class="row" style="margin-top:16px"><a class="btn wa" data-msg="Hi! I would like a quote for my company or school. Date, number of people and what we have in mind: " style="margin-top:8px;padding:9px 18px">Request a quote</a></div>
+    <div class="row" style="margin-top:16px"><a class="btn wa" data-msg="Hi! I would like a quote for our company, school, restaurant, church, park or space. Date, number of people and what we have in mind: " style="margin-top:8px;padding:9px 18px">Request a quote</a></div>
   </div>
 </section>
 
 <section id="popups" class="tint">
   <div class="wrap">
     <h2>Pop-ups</h2>
-    <p class="lead">Come and play! We show up with fun things to do, and you bring the children. You pay per activity on the day.</p>
+    <p class="lead">Come and play! We pop up at markets, parks, restaurants, schools, church halls and community events &mdash; bring the children and pay per activity on the day.</p>
     <div class="grid" id="popupList"></div>
-    <p class="note" style="margin-top:14px">Would you like a pop-up at your market, school, church hall or event?</p>
-    <div class="row" style="margin-top:10px"><a class="btn wa" data-msg="Hi! I would like Play Co. to do a pop-up at our event. Date and place: " style="margin-top:8px;padding:9px 18px">Invite us</a></div>
+    <p class="note" style="margin-top:14px">Would you like a pop-up at your market, restaurant, park, school, church hall or event? <span class="note">Owner? <a href="upload.html#popups">Manage pop-up dates here</a>.</span></p>
+    <div class="row" style="margin-top:10px"><a class="btn wa" data-msg="Hi! I would like Play Co. to do a pop-up at our event or space. Date and place: " style="margin-top:8px;padding:9px 18px">Invite us</a></div>
   </div>
 </section>
 
@@ -61,8 +61,8 @@
       </div>
       <div class="card">
         <h3>Let's collaborate</h3>
-        <p>Market organiser, venue, school or fellow creative? We would love to play together.</p>
-        <a class="btn wa" data-msg="Hi! I would like to collaborate with Play Co. About me: ..." style="margin-top:8px;padding:9px 18px">Say hello</a>
+        <p>Restaurant, café, market organiser, park, church, venue, school or fellow creative? We'd love to collaborate and bring creative programmes and pop-ups to your space.</p>
+        <a class="btn wa" data-msg="Hi! I would like to collaborate with Play Co. Space/venue and idea: ..." style="margin-top:8px;padding:9px 18px">Say hello</a>
       </div>
     </div>
   </div>
@@ -77,10 +77,21 @@
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
-/* Pop-ups */
-$("popupList").innerHTML = (CONFIG.popups && CONFIG.popups.length)
-  ? CONFIG.popups.map(p => '<div class="card ic"><div class="bub b1">🎪</div><h3>' + p.date + '</h3><p><strong>' + p.place + '</strong></p>' + (p.note ? '<p class="note">' + p.note + '</p>' : '') + '</div>').join("")
-  : '<div class="soon" style="grid-column:1/-1">Our first pop-up date is coming soon. Follow us to hear first ✨</div>';
+/* Pop-ups (loads from popups.json + CONFIG.popups) */
+async function loadPopups() {
+  let list = Array.isArray(CONFIG.popups) ? [...CONFIG.popups] : [];
+  try {
+    const r = await fetch("popups.json?v=" + Date.now());
+    if (r.ok) {
+      const data = await r.json();
+      if (Array.isArray(data) && data.length) list = data.concat(list);
+    }
+  } catch (e) {}
+  $("popupList").innerHTML = list.length
+    ? list.map(p => '<div class="card ic"><div class="bub b1">🎪</div><h3>' + p.date + '</h3><p><strong>' + p.place + '</strong></p>' + (p.note ? '<p class="note">' + p.note + '</p>' : '') + '</div>').join("")
+    : '<div class="soon" style="grid-column:1/-1">No pop-up dates scheduled yet &mdash; message us on WhatsApp to invite us to your space or hear when we\'re next in your area ✨</div>';
+}
+loadPopups();
 
 
 </script>
