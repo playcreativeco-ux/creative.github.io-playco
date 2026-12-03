@@ -25,8 +25,8 @@ const CONFIG = {
      {date: "Sat 6 Dec, 10:00 to 14:00", place: "Friend's yard, Soweto", note: "Face painting R50 a face"} */
   popups: [],
 
-  /* LAUNCH SPECIAL: shows as a gold banner on the home page. Change the words or the date, or leave it empty ("") to hide it. */
-  special: "Launch special: book before 31 January and the birthday child gets a free personalised colouring page!",
+  /* BOOKING OFFER: shows as a gold banner on the home page. Change the words or the date, or leave it empty ("") to hide it. */
+  special: "Booking offer: book before 25 December. The first 5 bookings of 2 or more stations get 1 free activity station!",
 
 };
 const STATIONS = [                    // add or rename stations here (1 hour each, up to 10 kids unless noted)
