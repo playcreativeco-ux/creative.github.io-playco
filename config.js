@@ -17,7 +17,7 @@ const CONFIG = {
   github: { user: "playcreativeco-ux", repo: "creative.github.io-playco", branch: "main" },
 
   /* Only needed if you did NOT fill in the github lines above: list photo paths by hand, e.g. "images/gallery/henna-1.jpg" */
-  gallery: [],
+  gallery: ["images/gallery/face-1.jpg", "images/gallery/face-2.jpg", "images/gallery/face-3.jpg", "images/gallery/face-4.jpg", "images/gallery/face-5.jpg", "images/gallery/face-6.jpg", "images/gallery/face-7.jpg", "images/gallery/face-8.jpg", "images/gallery/henna-1.jpg", "images/gallery/henna-2.jpg", "images/gallery/henna-3.jpg"],
   art: [],
   downloads: ["downloads/how-do-i-feel.pdf"],
 

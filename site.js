@@ -31,13 +31,15 @@ if (soc.length) document.querySelectorAll("[data-socials]").forEach(t => t.inser
 /* ----- folders: photos and downloads ----- */
 async function listFolder(folder, manual) {
   const g = CONFIG.github || {};
+  let found = [];
   if (g.user && g.repo) {
     try {
       const r = await fetch("https://api.github.com/repos/" + g.user + "/" + g.repo + "/contents/" + folder + "?ref=" + (g.branch || "main"));
-      if (r.ok) { const j = await r.json(); return j.filter(x => x.type === "file").map(x => folder + "/" + x.name); }
+      if (r.ok) { const j = await r.json(); found = j.filter(x => x.type === "file").map(x => x.download_url || (folder + "/" + x.name)); }
     } catch (e) {}
   }
-  return manual || [];
+  const have = new Set(found.map(u => u.split("/").pop().toLowerCase()));
+  return found.concat((manual || []).filter(m => !have.has(m.split("/").pop().toLowerCase())));
 }
 const CATS = {face:"Face painting", henna:"Henna", craft:"Crafts", crafts:"Crafts", beading:"Beading", balloon:"Balloons", balloons:"Balloons",
   bedazzle:"Bedazzle", glitter:"Glitter tattoos", tote:"Tote bags", painting:"Painting", colouring:"Colouring", illustration:"Illustrations",
