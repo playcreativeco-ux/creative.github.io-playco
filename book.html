@@ -37,17 +37,6 @@
       <div class="card"><span class="tag">Step 3</span><h3>Pay 50% deposit</h3><p>This secures your date. The rest is paid on the day.</p></div>
     </div>
 
-    <div class="rules">
-      <h3>Good to know before you book</h3>
-      <ul>
-        <li>Each activity is 1 hour for up to 10 children. Each extra child adds R25 per activity per hour, up to 40 children. More than 40? Tell us.</li>
-        <li>Please tell us exactly how long you need us. Time matters, so we plan the day around it. Extra time is R150 per 30 minutes per station.</li>
-        <li>A 50% deposit secures your date. The balance is paid on the day. Paying in full upfront saves 5%.</li>
-        <li>You can move your date once for free with 7 days' notice. If you cancel less than 7 days before, the deposit is not refunded, but we can move it to a new date.</li>
-        <li>Travel depends on your distance and is confirmed with your date.</li>
-      </ul>
-    </div>
-
     <form class="pform" id="bookForm" novalidate>
       <h3>Party details and consent form</h3>
       <input type="hidden" name="subject" value="New party request">
@@ -59,13 +48,10 @@
         <label>Event date*<input type="date" name="Date" required></label>
         <label>Start time*<input type="time" name="Start time" required></label>
         <label>Area or suburb*<input type="text" name="Area" required></label>
-        <label>Number of children* (10 to 40)<input type="number" name="Children" min="10" max="40" required></label>
+        <label>Number of children*<input type="number" name="Children" min="1" required></label>
         <label>Children's ages<input type="text" name="Ages"></label>
-        <label>Package<select name="Package"><option>Not sure yet</option><option>Package 1: Giggle</option><option>Package 2: Wiggle</option><option>Package 3: Twirl</option><option>Package 4: Confetti</option><option>Package 5: Little Makers</option><option>Package 6: Mix Masala</option></select></label>
-        <label>How long do you need us?*<select name="Booking length" required><option value="">Choose</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>Longer, please contact me</option></select></label>
-        <div class="chk" id="stationChecks"><span>Activities you would like (1 hour each)</span></div>
-        <div class="chk" id="gameChecks"><span>If you chose Games &amp; dance, which ones?</span></div>
-        <label>Games, board games or ideas you would like us to play<textarea name="Game suggestions" rows="2"></textarea></label>
+        <label>Package<select name="Package"><option>Not sure yet</option><option>Package 1: Face Painting (10 kids R600 / 15 kids R850 / 20 kids R1,100)</option><option>Package 1 (no Face Painting): 1 station (10 kids R300 / 15 kids R550 / 20 kids R800)</option><option>Package 2: Face Painting + 1 station (10 kids R850 / 15 kids R1,100 / 20 kids R1,350)</option><option>Package 2 (no Face Painting): 2 stations (10 kids R550 / 15 kids R800 / 20 kids R1,050)</option><option>Package 3: Face Painting + 2 stations (10 kids R1,100 / 15 kids R1,350 / 20 kids R1,600)</option><option>Package 3 (no Face Painting): 3 stations (10 kids R800 / 15 kids R1,050 / 20 kids R1,300)</option><option>Mix Masala (Build your own)</option></select></label>
+        <div class="chk" id="stationChecks"><span>Stations you would like</span></div>
         <div class="chk" id="extraChecks"><span>Extras</span></div>
         <label>Theme or ideas<textarea name="Theme" rows="3"></textarea></label>
       </fieldset>
@@ -79,9 +65,8 @@
       </fieldset>
       <fieldset><legend>Consent</legend>
         <label class="tick"><input type="checkbox" name="Consent: details correct" value="Yes" required> I confirm the information above is correct.*</label>
-        <label class="tick"><input type="checkbox" name="Consent: activities" value="Yes" required> I give permission for my child(ren) to take part in the chosen activities, including face and body painting, henna and glitter products.*</label>
-        <label class="tick"><input type="checkbox" name="Consent: cancellation" value="Yes" required> I have read the booking length and cancellation rules above.*</label>
-        <label class="tick"><input type="checkbox" name="Consent: deposit" value="Yes" required> I understand the 50% deposit secures my date and the balance is paid on the day. Paying in full upfront saves 5%.*</label>
+        <label class="tick"><input type="checkbox" name="Consent: activities" value="Yes" required> I give permission for my child(ren) to take part in the chosen activities, including face and body painting (including under-3s if requested), henna and glitter products.*</label>
+        <label class="tick"><input type="checkbox" name="Consent: deposit" value="Yes" required> I understand the 50% deposit secures my date, travel fees depend on distance, and the balance is paid on the day. Paying in full upfront saves 5%.*</label>
         <label class="tick"><input type="checkbox" name="Consent: adult on site" value="Yes" required> I understand an adult must stay on site during the event.*</label>
         <label>Photo permission*<select name="Photo permission" required><option value="">Choose</option><option>Yes, photos with eyes covered may be used on the website and social media</option><option>No, please do not share photos of my child(ren)</option></select></label>
       </fieldset>
@@ -95,15 +80,15 @@
 
 <section id="enquire">
   <div class="wrap">
-    <h2>Questions or suggestions</h2>
-    <p class="lead">Got a question, or an idea for a game, a theme or something else? Leave it here. Parents, schools, companies, markets and malls are all welcome.</p>
+    <h2>Questions, suggestions or enquiries</h2>
+    <p class="lead">Parents, schools, companies, markets and malls are all welcome to share questions, suggestions or special requests.</p>
     <form class="pform" id="enqForm" novalidate>
       <input type="hidden" name="subject" value="New enquiry">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <label>Your name*<input type="text" name="Name" required></label>
       <label>Email or phone number*<input type="text" name="Contact" required></label>
       <label>I am a...<select name="Enquiry type"><option>Parent</option><option>Company or workplace</option><option>School or crèche</option><option>Market or mall organiser</option><option>Something else</option></select></label>
-      <label>Your question or suggestion*<textarea name="Message" rows="4" required></textarea></label>
+      <label>Your message*<textarea name="Message" rows="4" required></textarea></label>
       <button class="btn" type="submit">Send on WhatsApp</button>
       <p class="fmsg" id="enqMsg" role="status"></p>
     </form>
@@ -115,14 +100,13 @@
   <p><strong class="brand-name"></strong> &middot; Mobile creative fun in <span id="area"></span></p>
   <p id="contact"></p>
   <p>&copy; <span id="yr"></span> <span class="brand-name"></span></p>
-<p class="note" style="text-align:center;margin:8px 0 0;opacity:.7">Site updated 5 Dec 2026</p></footer>
+</footer>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
 /* Booking and enquiry forms */
 $("stationChecks").insertAdjacentHTML("beforeend", STATIONS.map(x => '<label><input type="checkbox" name="Stations" value="'+x+'"> '+x+'</label>').join(""));
-$("gameChecks").insertAdjacentHTML("beforeend", ["Outdoor games","Treasure hunt","Board games","Puzzles","Dance time"].map(x => '<label><input type="checkbox" name="Games" value="'+x+'"> '+x+'</label>').join(""));
-$("extraChecks").insertAdjacentHTML("beforeend", ["Birthday colouring pages","Personalised colouring book","Personalised storybook","Childminder","Paint my pet, family or friend","Pre-made balloons","Snack & sweet table","Take-home party packs","Jumping castle"].map(x => '<label><input type="checkbox" name="Extras" value="'+x+'"> '+x+'</label>').join(""));
+$("extraChecks").insertAdjacentHTML("beforeend", ["Birthday colouring pages","Personalised colouring book","Personalised storybook","Childminder","Artwork from a photo","Pre-made balloons (R30 each)","Snack & sweet table (Standard / Mix Masala / Setup)","Take-home party packs (Sweet & snack / Mix Masala / Own items)","Jumping castle (enquiry)"].map(x => '<label><input type="checkbox" name="Extras" value="'+x+'"> '+x+'</label>').join(""));
 $("allergy").addEventListener("change", e => $("allergyBox").style.display = e.target.value === "Yes" ? "grid" : "none");
 $("skin").addEventListener("change", e => $("skinBox").style.display = e.target.value === "Yes" ? "grid" : "none");
 $("enqDirect").innerHTML = CONFIG.email ? 'Prefer email? Write to <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>, or message us on <a href="' + waLink("") + '">WhatsApp</a>.' : 'Prefer a chat? Message us on <a href="' + waLink("") + '">WhatsApp</a>.';

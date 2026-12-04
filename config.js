@@ -13,33 +13,31 @@ const CONFIG = {
   formKey: "YOUR_ACCESS_KEY",         // optional: a free web3forms.com key also emails you a copy
 
   /* PHOTO GALLERIES UPDATE THEMSELVES when you fill in these 2 lines.
-     Then just upload photos into the folders images/gallery and images/art (and PDFs into downloads). */
+     Then just upload photos into the folders images/gallery and images/art (and PDFs/documents into downloads). */
   github: { user: "playcreativeco-ux", repo: "creative.github.io-playco", branch: "main" },
 
   /* Only needed if you did NOT fill in the github lines above: list photo paths by hand, e.g. "images/gallery/henna-1.jpg" */
-  gallery: ["images/gallery/face-1.jpg", "images/gallery/face-2.jpg", "images/gallery/face-3.jpg", "images/gallery/face-4.jpg", "images/gallery/face-5.jpg", "images/gallery/face-6.jpg", "images/gallery/face-7.jpg", "images/gallery/face-8.jpg", "images/gallery/henna-1.jpg", "images/gallery/henna-2.jpg", "images/gallery/henna-3.jpg"],
+  gallery: [],
   art: [],
-  downloads: ["downloads/how-do-i-feel.pdf"],
+  downloads: [],
 
   /* POP-UPS: add a line for each pop-up. Delete the lines when they are over. Example:
      {date: "Sat 6 Dec, 10:00 to 14:00", place: "Friend's yard, Soweto", note: "Face painting R50 a face"} */
   popups: [],
 
-  /* LAUNCH SPECIAL: shows as a gold banner on the home page. Change the words or the date, or leave it empty ("") to hide it. */
-  special: "Launch offer: book before 25 December and the first 5 bookings of 2 or more activity stations get 1 free activity station!",
-  specialUntil: "2026-12-25",   // the banner hides itself after this date (YYYY-MM-DD). Leave "" to keep it showing.
+  /* BOOKING OFFER: shows as a gold banner on the home page. Change the words or the date, or leave it empty ("") to hide it. */
+  special: "Booking offer: book before 25 December. The first 5 bookings of 2 or more stations get 1 free activity station!",
 
 };
-const PRICES = {                      // change the numbers here, the calculator follows
-  station: 300,     // one activity for 1 hour, up to 10 children
-  extraChild: 25,   // each extra child, per activity per hour
-  balloon: 30,      // each pre-made balloon
-  snackChild: 45,   // snack and sweet table, per child (includes juice and water)
-  packChild: 35,    // sweet and snack party pack, per child
-  minKids: 10,
-  maxKids: 40
-};
-const STATIONS = [                    // each one is 1 hour for up to 10 children
-  "Face painting","Henna","Glitter tattoos & bedazzle","Beading","Tote bag printing",
-  "Painting","Arts & crafts and colouring","Fun quick sketches","Games & dance"
+const STATIONS = [                    // add or rename stations here (1 hour each, up to 10 kids unless noted)
+  "Face painting",
+  "Henna",
+  "Glitter tattoos & bedazzle",
+  "Beading",
+  "Tote bag printing",
+  "Painting",
+  "Arts & crafts (incl. colouring)",
+  "Fun quick sketches",
+  "Pre-made balloons",
+  "Games & dance (outdoor, board, treasure hunt & dance)"
 ];
