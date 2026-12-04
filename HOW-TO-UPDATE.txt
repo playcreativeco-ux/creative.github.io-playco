@@ -2,5 +2,9 @@ HOW TO UPDATE YOUR WEBSITE (Play Co.)
 
 1. Your details (Instagram, Facebook, TikTok, email, pop-up dates): open config.js, change the text between the quotes, save, then upload the file to GitHub again.
 2. Photos and PDFs: open yoursite/upload.html (your site address with /upload.html at the end). Follow the first-time setup on that page once.
-3. Prices: search for "Ask for a quote" in index.html and replace it with your price once you know it.
+3. Prices the calculator uses: open config.js and change the numbers in PRICES. The prices written in the text on each page (for example R300 or R25) are in the page files, so search for the old number and change it there too.
+4. Other prices: search for "Ask for a quote" in index.html and replace it with your price once you know it.
 4. After any change on GitHub, wait 1 to 2 minutes and refresh your website.
+
+
+OFFER BANNER: in config.js change "special" for the words and "specialUntil" for the last day (year-month-day). The banner hides itself after that day.
