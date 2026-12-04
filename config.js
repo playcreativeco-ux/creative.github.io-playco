@@ -14,7 +14,7 @@ const CONFIG = {
 
   /* PHOTO GALLERIES UPDATE THEMSELVES when you fill in these 2 lines.
      Then just upload photos into the folders images/gallery and images/art (and PDFs into downloads). */
-  github: { user: "", repo: "", branch: "main" },
+  github: { user: "playcreativeco-ux", repo: "creative.github.io-playco", branch: "main" },
 
   /* Only needed if you did NOT fill in the github lines above: list photo paths by hand, e.g. "images/gallery/henna-1.jpg" */
   gallery: [],
