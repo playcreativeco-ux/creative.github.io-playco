@@ -116,6 +116,12 @@ footer{position:relative}
 @media(min-width:760px){.grid.gal{grid-template-columns:repeat(4,1fr)}}
 .draw-bg{position:absolute;right:6px;bottom:4px;width:170px;opacity:.3;pointer-events:none}
 #madeforyou .wrap{padding-bottom:60px}
+
+/* Homepage hero video background */
+.hero{isolation:isolate;background:var(--cream)}
+.hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.42);pointer-events:none}
+.hero>:not(.hero-video):not(.sr){position:relative;z-index:1}
 .pform{background:#fff;border-radius:var(--radius);border:2px solid #efe9ff;border-top:6px solid var(--teal);padding:18px;margin-top:22px;display:grid;gap:12px}
 .pform h3{margin:0;color:var(--indigo)}
 .pform fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
