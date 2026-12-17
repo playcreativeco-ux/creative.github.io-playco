@@ -14,15 +14,11 @@
   <div class="bar">
     <a class="logo" href="index.html"><span class="brand-name"></span></a>
     <nav>
-      <a href="index.html#kids">Kids</a>
-      <a href="index.html#grownups">Grown-ups</a>
+      <a href="index.html#kids">Activities</a>
       <a href="index.html#packages">Packages</a>
-      <a href="index.html#build">Build yours</a>
+      <a href="index.html#build">Build</a>
       <a href="extras.html">Extras</a>
-      <a href="art.html">Art &amp; gifts</a>
-      <a href="work.html">Our work</a>
-      <a href="events.html">Companies &amp; pop-ups</a>
-      <a href="book.html" style="background:rgba(255,255,255,.22)">Book</a>
+      <a href="book.html">Book</a>
     </nav>
   </div>
 </header>
@@ -30,15 +26,11 @@
 <section id="book" class="tint">
   <div class="wrap" data-socials>
     <h2>Reserve your date</h2>
-    <p class="lead">Three easy steps.</p>
-    <div class="grid">
-      <div class="card"><span class="tag">Step 1</span><h3>Tell us what you want</h3><p>Fill in the form below, or <a href="index.html#build">use the builder</a>.</p></div>
-      <div class="card"><span class="tag">Step 2</span><h3>We confirm</h3><p>We check the date and send you the total.</p></div>
-      <div class="card"><span class="tag">Step 3</span><h3>Pay 50% deposit</h3><p>This secures your date. The rest is paid on the day.</p></div>
-    </div>
+    <p class="lead">Tell us your date, party details and package. We’ll confirm availability and the total. A 50% deposit secures your date; the balance is due on the day.</p>
+    <p class="note">Prefer to build your own? <a href="index.html#build">Use the Mix Masala builder</a>.</p>
 
     <form class="pform" id="bookForm" novalidate>
-      <h3>Party details and consent form</h3>
+      <h3>Party details</h3>
       <input type="hidden" name="subject" value="New party request">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <fieldset><legend>The event</legend>
@@ -65,12 +57,12 @@
       </fieldset>
       <fieldset><legend>Consent</legend>
         <label class="tick"><input type="checkbox" name="Consent: details correct" value="Yes" required> I confirm the information above is correct.*</label>
-        <label class="tick"><input type="checkbox" name="Consent: activities" value="Yes" required> I give permission for my child(ren) to take part in the chosen activities, including face and body painting (including under-3s if requested), henna and glitter products.*</label>
-        <label class="tick"><input type="checkbox" name="Consent: deposit" value="Yes" required> I understand the 50% deposit secures my date, travel fees depend on distance, and the balance is paid on the day. Paying in full upfront saves 5%.*</label>
+        <label class="tick"><input type="checkbox" name="Consent: activities" value="Yes" required> I give permission for my child(ren) to take part in the selected activities, including face/body painting (under-3s if requested), henna and glitter.*</label>
+        <label class="tick"><input type="checkbox" name="Consent: deposit" value="Yes" required> I understand a 50% deposit secures my date, travel depends on distance, and the balance is due on the day. Paying in full saves 5%.*</label>
         <label class="tick"><input type="checkbox" name="Consent: adult on site" value="Yes" required> I understand an adult must stay on site during the event.*</label>
-        <label>Photo permission*<select name="Photo permission" required><option value="">Choose</option><option>Yes, photos with eyes covered may be used on the website and social media</option><option>No, please do not share photos of my child(ren)</option></select></label>
+        <label>Photo permission*<select name="Photo permission" required><option value="">Choose</option><option>Yes, photos with eyes covered may be shared on the website and social media</option><option>No, please do not share photos of my child(ren)</option></select></label>
       </fieldset>
-      <p class="note">Pressing the button opens WhatsApp with your answers ready to send to Play Co. Please check them, then press Send. Your details are used only to organise your event. Please do not include ID numbers.</p>
+      <p class="note">WhatsApp opens with your answers. Check them, then press Send. Your details are used to organise your event; don’t include ID numbers.</p>
       <button class="btn" type="submit">Send on WhatsApp</button>
       <p class="fmsg" id="bookMsg" role="status"></p>
     </form>
@@ -80,8 +72,8 @@
 
 <section id="enquire">
   <div class="wrap">
-    <h2>Questions, suggestions or enquiries</h2>
-    <p class="lead">Parents, schools, companies, markets and malls are all welcome to share questions, suggestions or special requests.</p>
+    <h2>Questions or special requests?</h2>
+    <p class="lead">Parents, schools, companies and event organisers are welcome to get in touch.</p>
     <form class="pform" id="enqForm" novalidate>
       <input type="hidden" name="subject" value="New enquiry">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
@@ -98,6 +90,7 @@
 </main>
 <footer>
   <p><strong class="brand-name"></strong> &middot; Mobile creative fun in <span id="area"></span></p>
+  <p class="footer-links"><a href="art.html">Art &amp; gifts</a><a href="work.html">Our work</a><a href="events.html">Companies &amp; pop-ups</a></p>
   <p id="contact"></p>
   <p>&copy; <span id="yr"></span> <span class="brand-name"></span></p>
 </footer>

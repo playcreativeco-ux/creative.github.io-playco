@@ -15,10 +15,10 @@
 <section>
   <div class="wrap upl" style="max-width:640px">
     <h2>Upload photos &amp; documents</h2>
-    <p class="lead">Add photos, PDFs and documents to your website from here. Only you can do this, because it needs your private key.</p>
+    <p class="lead">Add photos and documents to the site with your GitHub token. Keep your token private.</p>
     <div class="card">
       <div id="setupMsg" class="note"></div>
-      <label for="tok">Your GitHub key (token)</label>
+      <label for="tok">GitHub token</label>
       <input type="password" id="tok" placeholder="Paste it here" autocomplete="off">
       <label style="font-weight:400"><input type="checkbox" id="remember" checked> Remember it on this device only</label>
       <p class="note">First time? Open the instructions at the bottom of this page.</p>
@@ -36,7 +36,7 @@
       <label id="consentRow" style="font-weight:400"><input type="checkbox" id="consent"> These photos have the parent's permission, and children's eyes are covered.</label>
       <div style="margin-top:12px"><button class="btn" id="go" type="button">Upload</button></div>
       <ul id="log"></ul>
-      <p class="note">After uploading, wait about 1 to 2 minutes, then refresh your site. Photos are resized automatically so the page stays fast.</p>
+      <p class="note">Allow 1–2 minutes for updates. Photos are resized automatically.</p>
     </div>
 
     <h3 style="margin-top:26px">Your uploaded files</h3>
@@ -45,7 +45,7 @@
 
     <h3 id="popups" style="margin-top:30px">Pop-up dates (Companies &amp; pop-ups page)</h3>
     <div class="card">
-      <p class="note" style="margin-top:0">Add upcoming pop-up dates here and they will appear automatically on the <strong>Companies &amp; pop-ups</strong> page.</p>
+      <p class="note" style="margin-top:0">Dates added here appear on the <strong>Companies &amp; pop-ups</strong> page.</p>
       <label for="puDate">Date &amp; time</label>
       <input type="text" id="puDate" placeholder="e.g. Sat 14 Dec, 10:00 to 14:00">
       <label for="puPlace">Place or venue</label>
@@ -60,7 +60,7 @@
       <ul id="puList" style="margin-top:10px"></ul>
     </div>
 
-    <h3 style="margin-top:26px">First-time setup (about 3 minutes)</h3>
+    <h3 style="margin-top:26px">First-time setup</h3>
     <ol>
       <li>Sign in to GitHub and open <strong>Settings</strong> (your profile picture, top right).</li>
       <li>Scroll to <strong>Developer settings</strong>, then <strong>Personal access tokens</strong>, then <strong>Fine-grained tokens</strong>, then <strong>Generate new token</strong>.</li>
@@ -68,7 +68,7 @@
       <li>Under <strong>Permissions</strong>, <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
       <li>Press <strong>Generate token</strong>, copy it, and paste it in the box above. Keep it private, like a password. It can only change this one website.</li>
     </ol>
-    <p class="note">Don't use this on a shared computer. If you lose the token, just make a new one.</p>
+    <p class="note">Don’t use a shared computer. If you lose the token, create a new one.</p>
   </div>
 </section>
 </main>
